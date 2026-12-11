@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakshith - Resume & Bio-data</title>
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #ffffff;
+            padding: 25px 0;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #e0f2fe;
+            font-size: 0.95rem;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #ffffff;
+            color: #ffffff;
+            padding: 7px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: #ffffff;
+            color: #0369a1;
+        }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+            border-left: 5px solid #0284c7;
+        }
+
+        .card h2 {
+            color: #0369a1;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 6px;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #cbd5e1;
+        }
+
+        thead th {
+            background-color: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .biodata-table th {
+            width: 35%;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Projects */
+        .project-item h3 {
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            background-color: #fef08a;
+            color: #854d0e;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            vertical-align: middle;
+        }
+
+        .project-item ul {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        .tech-tags {
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 18px 0;
+        }
+
+        /* Skills */
+        .skill-category {
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .skill-box h4 {
+            color: #0284c7;
+            margin-bottom: 5px;
+        }
+
+        /* Contact List */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 8px;
+        }
+
+        .contact-list a {
+            color: #0284c7;
+            text-decoration: none;
+        }
+
+        .contact-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* Bio-data Specific */
+        .hidden-section {
+            display: none;
+        }
+
+        .biodata-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .biodata-header h2 {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .photo-placeholder {
+            width: 90px;
+            height: 110px;
+            border: 2px dashed #94a3b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 0.85rem;
+            border-radius: 4px;
+            background: #f8fafc;
+        }
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 30px;
+        }
+
+        .sign-box {
+            text-align: center;
+        }
+
+        .small-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* Print Styling for Lab Record */
+        @media print {
+            nav, footer {
+                display: none;
+            }
+            body {
+                background: #ffffff;
+            }
+            .card {
+                box-shadow: none;
+                border: 1px solid #cbd5e1;
+                border-left: 5px solid #0284c7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div>
+                <h1>RAKSHITH</h1>
+                <p class="subtitle" id="pageSubtitle">Computer Science Student | Full-Stack Developer</p>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="resumeView" data-subtitle="Computer Science Student | Full-Stack Developer">Resume</button>
+                <button class="nav-btn" data-target="biodataView" data-subtitle="Personal Bio-Data">Bio-data</button>
+                <button id="printBtn" class="btn-outline">Print / Save PDF</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ==================== RESUME VIEW ==================== -->
+        <div id="resumeView" class="page-view">
+            <!-- Profile Section -->
+            <section class="card">
+                <h2>Profile</h2>
+                <p>Computer Science Student. I consider myself a responsible and orderly person. I am looking forward for my first work experience.</p>
+            </section>
+
+            <!-- Education Section -->
+            <section class="card">
+                <h2>Education</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Course</th>
+                                <th>Board / University</th>
+                                <th>School / College Name</th>
+                                <th>Year of Passing</th>
+                                <th>Marks / Percentage</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Diploma</strong><br>(Computer Science &amp; Engg)</td>
+                                <td>Department of Technical Education, Bangalore</td>
+                                <td>Vivekananda Polytechnic, Puttur D.K</td>
+                                <td>Present</td>
+                                <td><strong>7.78</strong> (Overall CGPA)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PUC</strong><br>(CEBA)</td>
+                                <td>Department of Pre-University Education, Karnataka</td>
+                                <td>Pre-University College, Uppinangady, Puttur Tq D.K</td>
+                                <td>2022</td>
+                                <td><strong>68.16%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>SSLC</strong></td>
+                                <td>Karnataka State Secondary Examination Board</td>
+                                <td>Government High School Kayarthadka, Belthangady Tq D.K</td>
+                                <td>2020</td>
+                                <td><strong>78.04%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section class="card">
+                <h2>Projects</h2>
+                
+                <div class="project-item">
+                    <h3>Raw Materials Management System <span class="badge">In Progress</span></h3>
+                    <ul>
+                        <li>Designed the user interface in Figma for a product catalog application.</li>
+                        <li>Managed project planning through Jira.</li>
+                        <li>Developed the front-end using React.js and CSS.</li>
+                        <li>Back-end development with Spring Boot, Eclipse, and Java.</li>
+                    </ul>
+                    <p class="tech-tags"><strong>Tools &amp; Tech:</strong> HTML, CSS, JavaScript, React.js, MongoDB, Java, Spring Boot, Eclipse, Figma, Jira</p>
+                </div>
+
+                <hr>
+
+                <div class="project-item">
+                    <h3>Personal Portfolio Website</h3>
+                    <ul>
+                        <li>Built a personal portfolio website to showcase projects and skills using HTML and CSS.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Technical Skills Section -->
+            <section class="card">
+                <h2>Technical Skills</h2>
+                <p class="skill-category">Java, Python, JavaScript Full-Stack Development:</p>
+                <div class="skills-grid">
+                    <div class="skill-box">
+                        <h4>Frontend</h4>
+                        <p>HTML, CSS, JavaScript</p>
+                    </div>
+                    <div class="skill-box">
+                        <h4>Backend &amp; Frameworks</h4>
+                        <p>Node.js, React.js, Spring Boot, Java, Python</p>
+                    </div>
+                    <div class="skill-box">
+                        <h4>Databases</h4>
+                        <p>MySQL, MongoDB</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact & Links Section -->
+            <section class="card">
+                <h2>Contact &amp; Links</h2>
+                <ul class="contact-list">
+                    <li><strong>Email ID:</strong> <a href="mailto:rakshith04897@gmail.com">rakshith04897@gmail.com</a></li>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/Rakshith3105" target="_blank">github.com/Rakshith3105</a></li>
+                    <li><strong>Mobile:</strong> +91 7204611563</li>
+                </ul>
+            </section>
+        </div>
+
+        <!-- ==================== BIO-DATA VIEW ==================== -->
+        <div id="biodataView" class="page-view hidden-section">
+            <section class="card">
+                <div class="biodata-header">
+                    <h2>Personal Details</h2>
+                    <div class="photo-placeholder" title="Candidate Photo">Photo</div>
+                </div>
+
+                <table class="biodata-table">
+                    <tbody>
+                        <tr>
+                            <th>Full Name</th>
+                            <td>Rakshith</td>
+                        </tr>
+                        <tr>
+                            <th>Date of Birth</th>
+                            <td>31-05-2004</td>
+                        </tr>
+                        <tr>
+                            <th>Gender</th>
+                            <td>Male</td>
+                        </tr>
+                        <tr>
+                            <th>Nationality</th>
+                            <td>Indian</td>
+                        </tr>
+                        <tr>
+                            <th>Mother Tongue</th>
+                            <td>Tulu</td>
+                        </tr>
+                        <tr>
+                            <th>Languages Known</th>
+                            <td>Kannada, English, Hindi</td>
+                        </tr>
+                        <tr>
+                            <th>Mobile Number</th>
+                            <td>+91 7204611563</td>
+                        </tr>
+                        <tr>
+                            <th>Email Address</th>
+                            <td>rakshith04897@gmail.com</td>
+                        </tr>
+                        <tr>
+                            <th>GitHub Profile</th>
+                            <td>Rakshith3105</td>
+                        </tr>
+                        <tr>
+                            <th>Highest Qualification</th>
+                            <td>Diploma in Computer Science &amp; Engineering (7.78 CGPA)</td>
+                        </tr>
+                        <tr>
+                            <th>Permanent Address</th>
+                            <td>
+                                Pedamale House, Barthisla Post &amp; Village,<br>
+                                Belthangady TQ, Dakshina Kannada - 574216
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Declaration Section -->
+            <section class="card">
+                <h2>Declaration</h2>
+                <p>I hereby declare that all the information furnished above is true, complete, and correct to the best of my knowledge and belief.</p>
+                
+                <div class="signature-row">
+                    <div>
+                        <p><strong>Place:</strong> Belthangady, D.K</p>
+                        <p><strong>Date:</strong> <span id="currentDate"></span></p>
+                    </div>
+                    <div class="sign-box">
+                        <p><strong>(Rakshith)</strong></p>
+                        <p class="small-text">Signature</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rakshith | VTU Web Lab Assignment - 1</p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            // 1. Tab switching between Resume and Bio-data
+            $(".nav-btn").click(function () {
+                $(".nav-btn").removeClass("active");
+                $(this).addClass("active");
+
+                const targetId = $(this).data("target");
+                const subtitleText = $(this).data("subtitle");
+
+                $("#pageSubtitle").text(subtitleText);
+                $(".page-view").hide();
+                $("#" + targetId).fadeIn(400);
+            });
+
+            // 2. Print button for lab record output
+            $("#printBtn").click(function () {
+                window.print();
+            });
+
+            // 3. Auto-fill today's date in Bio-data declaration
+            const today = new Date();
+            $("#currentDate").text(today.toLocaleDateString("en-IN", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }));
+        });
+    </script>
+</body>
+</html>
