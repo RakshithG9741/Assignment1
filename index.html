@@ -75,22 +75,6 @@
             background-color: rgba(255, 255, 255, 0.25);
         }
 
-        .btn-outline {
-            background: transparent;
-            border: 1.5px solid #ffffff;
-            color: #ffffff;
-            padding: 7px 14px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .btn-outline:hover {
-            background: #ffffff;
-            color: #0369a1;
-        }
-
         /* Cards */
         .card {
             background: #ffffff;
@@ -215,31 +199,6 @@
             display: none;
         }
 
-        .biodata-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .biodata-header h2 {
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .photo-placeholder {
-            width: 90px;
-            height: 110px;
-            border: 2px dashed #94a3b8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #64748b;
-            font-size: 0.85rem;
-            border-radius: 4px;
-            background: #f8fafc;
-        }
-
         .signature-row {
             display: flex;
             justify-content: space-between;
@@ -262,21 +221,6 @@
             color: #64748b;
             font-size: 0.9rem;
         }
-
-        /* Print Styling for Lab Record */
-        @media print {
-            nav, footer {
-                display: none;
-            }
-            body {
-                background: #ffffff;
-            }
-            .card {
-                box-shadow: none;
-                border: 1px solid #cbd5e1;
-                border-left: 5px solid #0284c7;
-            }
-        }
     </style>
 </head>
 <body>
@@ -290,7 +234,6 @@
             <nav>
                 <button class="nav-btn active" data-target="resumeView" data-subtitle="Computer Science Student | Full-Stack Developer">Resume</button>
                 <button class="nav-btn" data-target="biodataView" data-subtitle="Personal Bio-Data">Bio-data</button>
-                <button id="printBtn" class="btn-outline">Print / Save PDF</button>
             </nav>
         </div>
     </header>
@@ -405,10 +348,7 @@
         <!-- ==================== BIO-DATA VIEW ==================== -->
         <div id="biodataView" class="page-view hidden-section">
             <section class="card">
-                <div class="biodata-header">
-                    <h2>Personal Details</h2>
-                    <div class="photo-placeholder" title="Candidate Photo">Photo</div>
-                </div>
+                <h2>Personal Details</h2>
 
                 <table class="biodata-table">
                     <tbody>
@@ -502,12 +442,7 @@
                 $("#" + targetId).fadeIn(400);
             });
 
-            // 2. Print button for lab record output
-            $("#printBtn").click(function () {
-                window.print();
-            });
-
-            // 3. Auto-fill today's date in Bio-data declaration
+            // 2. Auto-fill today's date in Bio-data declaration
             const today = new Date();
             $("#currentDate").text(today.toLocaleDateString("en-IN", {
                 day: "2-digit",
